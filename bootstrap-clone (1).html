@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Bootstrap · The most popular HTML, CSS, and JS library in the world.</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <style>
+    :root {
+      --bs-brand-purple: #7952b3;
+      --bs-brand-dark:   #212529;
+      --bs-brand-light:  #f8f9fa;
+    }
+
+    /* ─── ANNOUNCEMENT BANNER ─────────────────── */
+    .bd-announcement {
+      background: #0d6efd;
+      color: #fff;
+      font-size: .875rem;
+      text-align: center;
+      padding: .5rem 1rem;
+    }
+    .bd-announcement a { color: #fff; font-weight: 600; text-decoration: underline; }
+
+    /* ─── NAVBAR ──────────────────────────────── */
+    .bd-navbar {
+      background-color: #563d7c;
+      min-height: 57px;
+    }
+    .bd-navbar .navbar-brand {
+      color: rgba(255,255,255,.85);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .bd-navbar .navbar-brand:hover { color: #fff; }
+    .bd-navbar .nav-link {
+      color: rgba(255,255,255,.75);
+      font-size: .875rem;
+      padding: .25rem .75rem;
+    }
+    .bd-navbar .nav-link:hover { color: #fff; }
+    .bd-navbar .navbar-toggler { border-color: rgba(255,255,255,.25); }
+    .bd-navbar .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255%2C255%2C255%2C.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ─── HERO ────────────────────────────────── */
+    .bd-masthead {
+      padding: 3rem 0 4rem;
+      background-color: #563d7c;
+      background-image: linear-gradient(180deg, #563d7c 0%, #6f42c1 100%);
+      color: #fff;
+    }
+    .bd-masthead h1 { font-size: clamp(2rem,5vw,3.25rem); font-weight: 700; line-height: 1.2; }
+    .bd-masthead .lead { font-size: 1.125rem; opacity: .9; }
+    .bd-masthead .npm-code {
+      background: rgba(0,0,0,.25);
+      color: #fff;
+      border-radius: .375rem;
+      padding: .5rem 1rem;
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: .9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.5rem;
+    }
+    .bd-masthead .npm-code i { opacity: .6; cursor: pointer; font-size: .8rem; }
+    .bd-masthead .npm-code i:hover { opacity: 1; }
+    .bd-masthead .masthead-links { font-size: .875rem; }
+    .bd-masthead .masthead-links a { color: rgba(255,255,255,.75); text-decoration: underline dotted; }
+    .bd-masthead .masthead-links a:hover { color: #fff; }
+    .masthead-logo { max-width: 260px; filter: drop-shadow(0 6px 30px rgba(0,0,0,.25)); }
+
+    /* ─── SECTIONS ────────────────────────────── */
+    .bd-section { padding: 4rem 0; }
+    .bd-section-title { font-weight: 700; font-size: clamp(1.5rem,3vw,2rem); }
+    .bd-section-lead { font-size: 1.05rem; color: #6c757d; max-width: 600px; }
+
+    .bd-section-dark {
+      background-color: #212529;
+      color: rgba(255,255,255,.85);
+    }
+    .bd-section-dark .bd-section-title { color: #fff; }
+    .bd-section-dark .bd-section-lead  { color: rgba(255,255,255,.6); }
+    .bd-section-dark .text-muted       { color: rgba(255,255,255,.45) !important; }
+    .bd-section-dark a:not(.btn)       { color: rgba(255,255,255,.75); }
+    .bd-section-light { background-color: #f8f9fa; }
+
+    /* ─── CODE BLOCKS ─────────────────────────── */
+    .bd-code-snippet {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: .375rem;
+      padding: 1rem 1.25rem;
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: .82rem;
+      color: #212529;
+      overflow-x: auto;
+      margin-bottom: .75rem;
+    }
+    .bd-section-dark .bd-code-snippet {
+      background: #2d3238;
+      border-color: #3d4349;
+      color: #adb5bd;
+    }
+
+    /* ─── INSTALL CARDS ───────────────────────── */
+    .bd-install-card {
+      border: 1px solid #dee2e6;
+      border-radius: .5rem;
+      padding: 2rem;
+      height: 100%;
+    }
+    .bd-install-card h3 { font-size: 1.1rem; font-weight: 700; }
+
+    /* ─── GUIDE CARDS ─────────────────────────── */
+    .bd-guide-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      padding: 1rem;
+      border: 1px solid #dee2e6;
+      border-radius: .5rem;
+      text-decoration: none;
+      color: #212529;
+      font-size: .875rem;
+      font-weight: 600;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .bd-guide-card:hover { color: #563d7c; border-color: #7952b3; box-shadow: 0 0 0 3px rgba(121,82,179,.15); }
+    .bd-guide-card img { height: 36px; object-fit: contain; }
+
+    /* ─── PLUGIN CARDS ────────────────────────── */
+    .bd-plugin-card {
+      display: block;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: .375rem;
+      padding: 1rem 1.25rem;
+      height: 100%;
+      background: rgba(255,255,255,.04);
+      transition: border-color .15s, background .15s;
+    }
+    .bd-plugin-card:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.08); }
+    .bd-plugin-card h5 { font-size: .9rem; font-weight: 700; color: #d0a3ff; margin-bottom: .25rem; }
+    .bd-plugin-card p  { font-size: .8rem; color: rgba(255,255,255,.5); margin: 0; }
+
+    /* ─── ICONS SECTION ───────────────────────── */
+    .bd-icons-section {
+      background-color: #563d7c;
+      background-image: linear-gradient(180deg, #6f42c1 0%, #563d7c 100%);
+      color: #fff;
+    }
+    .bd-icons-section .bd-section-lead { color: rgba(255,255,255,.75); max-width: 540px; }
+    .icons-preview-img { border-radius: .75rem; box-shadow: 0 1rem 3rem rgba(0,0,0,.3); max-width: 100%; }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    .bd-footer {
+      background-color: #f8f9fa;
+      border-top: 1px solid #dee2e6;
+      font-size: .875rem;
+      color: #6c757d;
+      padding: 3rem 0 2rem;
+    }
+    .bd-footer a { color: #6c757d; text-decoration: none; }
+    .bd-footer a:hover { color: #563d7c; text-decoration: underline; }
+    .bd-footer h6 { font-size: .875rem; font-weight: 700; color: #343a40; margin-bottom: .75rem; }
+    .bd-footer ul { list-style: none; padding: 0; margin: 0; }
+    .bd-footer ul li { margin-bottom: .35rem; }
+
+    @media (max-width: 767.98px) {
+      .bd-masthead { padding: 2.5rem 0 3rem; text-align: center; }
+      .bd-masthead .npm-code { margin: 0 auto 1.5rem; }
+      .masthead-logo { max-width: 160px; margin-top: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── ANNOUNCEMENT ─────────────────────────────────────────────── -->
+<div class="bd-announcement">
+  <a href="#">Get Security Updates for Bootstrap 3 &amp; 4</a>
+</div>
+
+<!-- ── NAVBAR ───────────────────────────────────────────────────── -->
+<nav class="navbar navbar-expand-lg bd-navbar sticky-top py-2">
+  <div class="container-xxl">
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <i class="bi bi-bootstrap-fill fs-5"></i>
+      <span>Bootstrap</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bdNavContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="bdNavContent">
+      <ul class="navbar-nav flex-row flex-wrap me-auto">
+        <li class="nav-item col-6 col-lg-auto"><a class="nav-link" href="#">Docs</a></li>
+        <li class="nav-item col-6 col-lg-auto"><a class="nav-link" href="#">Examples</a></li>
+        <li class="nav-item col-6 col-lg-auto"><a class="nav-link" href="#">Icons</a></li>
+        <li class="nav-item col-6 col-lg-auto"><a class="nav-link" href="#">Blog</a></li>
+      </ul>
+
+      <ul class="navbar-nav flex-row align-items-center ms-auto gap-1">
+        <li class="nav-item">
+          <a class="nav-link px-2" href="#" title="GitHub">
+            <i class="bi bi-github"></i>
+            <span class="d-lg-none ms-1">GitHub</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-2" href="#" title="X">
+            <i class="bi bi-twitter-x"></i>
+            <span class="d-lg-none ms-1">X</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-2" href="#" title="Open Collective">
+            <!-- Open Collective SVG icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 20.572a8.572 8.572 0 1 1 0-17.144 8.572 8.572 0 0 1 0 17.144zm4.952-13.524a6.857 6.857 0 1 0 0 9.904l-1.714-1.714a4.571 4.571 0 1 1 0-6.476l1.714-1.714z" opacity=".85"/>
+            </svg>
+            <span class="d-lg-none ms-1">Open Collective</span>
+          </a>
+        </li>
+        <li class="nav-item d-none d-lg-flex align-items-center">
+          <div class="vr mx-2" style="color:rgba(255,255,255,.25);height:1.5rem;"></div>
+        </li>
+        <!-- Version dropdown -->
+        <li class="nav-item">
+          <div class="dropdown">
+            <button class="btn btn-sm btn-outline-light dropdown-toggle" style="font-size:.8rem;" data-bs-toggle="dropdown">
+              <i class="bi bi-bootstrap me-1"></i>v5.3
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><h6 class="dropdown-header">v5 releases</h6></li>
+              <li><a class="dropdown-item active" href="#">Latest (5.3.x)</a></li>
+              <li><a class="dropdown-item" href="#">v5.2.3</a></li>
+              <li><a class="dropdown-item" href="#">v5.1.3</a></li>
+              <li><a class="dropdown-item" href="#">v5.0.2</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header">Previous releases</h6></li>
+              <li><a class="dropdown-item" href="#">v4.6.x</a></li>
+              <li><a class="dropdown-item" href="#">v3.4.1</a></li>
+              <li><a class="dropdown-item" href="#">v2.3.2</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">All versions</a></li>
+            </ul>
+          </div>
+        </li>
+        <!-- Theme switcher -->
+        <li class="nav-item ms-1">
+          <div class="dropdown">
+            <button class="btn btn-sm btn-outline-light" data-bs-toggle="dropdown">
+              <i class="bi bi-circle-half"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><button class="dropdown-item d-flex align-items-center gap-2"><i class="bi bi-sun-fill"></i> Light</button></li>
+              <li><button class="dropdown-item d-flex align-items-center gap-2"><i class="bi bi-moon-stars-fill"></i> Dark</button></li>
+              <li><button class="dropdown-item d-flex align-items-center gap-2"><i class="bi bi-circle-half"></i> Auto</button></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- ── HERO ─────────────────────────────────────────────────────── -->
+<section class="bd-masthead">
+  <div class="container-xxl">
+    <div class="row align-items-center g-5">
+      <div class="col-md-8 col-lg-7">
+        <h1 class="mb-3">Build fast,<br>responsive sites<br>with Bootstrap</h1>
+        <p class="lead mb-4">
+          Powerful, extensible, and feature-packed frontend toolkit. Build and
+          customize with Sass, utilize prebuilt grid system and components, and
+          bring projects to life with powerful JavaScript plugins.
+        </p>
+        <div class="npm-code">
+          <code>npm i bootstrap@5.3.8</code>
+          <i class="bi bi-clipboard" title="Copy to clipboard"></i>
+        </div>
+        <div class="d-flex flex-wrap gap-3 mb-3">
+          <a href="#" class="btn btn-lg btn-light fw-semibold px-4">Read the docs</a>
+        </div>
+        <p class="masthead-links mb-0">
+          Currently <strong>v5.3.8</strong>
+          <a href="#" class="ms-2">Download</a>
+          <a href="#" class="ms-2">All releases</a>
+        </p>
+      </div>
+      <div class="col-md-4 col-lg-5 text-center d-none d-md-block">
+        <img src="https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo-shadow.png"
+             alt="Bootstrap" class="masthead-logo img-fluid">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── GET STARTED ───────────────────────────────────────────────── -->
+<section class="bd-section">
+  <div class="container-xxl">
+    <div class="row mb-5">
+      <div class="col-lg-7">
+        <h2 class="bd-section-title">Get started any way you want</h2>
+        <p class="bd-section-lead mt-2">
+          Jump right into building with Bootstrap—use the CDN, install it via
+          package manager, or download the source code.
+        </p>
+        <a href="#" class="btn btn-outline-secondary btn-sm mt-1">
+          <i class="bi bi-book me-1"></i>Read installation docs
+        </a>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <div class="bd-install-card">
+          <h3 class="mb-3">
+            <i class="bi bi-box-seam text-secondary me-2"></i>Install via package manager
+          </h3>
+          <p class="text-muted small mb-3">
+            Install Bootstrap's source Sass and JavaScript files via npm, RubyGems, Composer, or
+            Meteor. Package-managed installs don't include documentation or our full build scripts.
+            You can also <a href="#">use any demo from our Examples repo</a> to quickly jumpstart
+            Bootstrap projects.
+          </p>
+          <div class="bd-code-snippet"><code>npm install bootstrap@5.3.8</code></div>
+          <div class="bd-code-snippet"><code>gem install bootstrap -v 5.3.8</code></div>
+          <p class="text-muted small mt-2 mb-0">
+            <a href="#">Read our installation docs</a> for more info and additional package managers.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="bd-install-card">
+          <h3 class="mb-3">
+            <i class="bi bi-cloud-arrow-down text-secondary me-2"></i>Include via CDN
+          </h3>
+          <p class="text-muted small mb-3">
+            When you only need to include Bootstrap's compiled CSS or JS, you can use
+            <a href="#">jsDelivr</a>. See it in action with our simple
+            <a href="#">quick start</a>, or <a href="#">browse the examples</a>
+            to jumpstart your next project. You can also choose to include Popper
+            and our JS <a href="#">separately</a>.
+          </p>
+          <div class="bd-code-snippet" style="font-size:.78rem;word-break:break-all;">
+            <code>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"<br>
+            &nbsp;rel="stylesheet" integrity="sha384-…" crossorigin="anonymous"&gt;</code>
+          </div>
+          <div class="bd-code-snippet" style="font-size:.78rem;word-break:break-all;">
+            <code>&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"<br>
+            &nbsp;integrity="sha384-…" crossorigin="anonymous"&gt;&lt;/script&gt;</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h4 class="fw-bold mb-4">Read our getting started guides</h4>
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
+      <div class="col">
+        <a href="#" class="bd-guide-card">
+          <img src="https://getbootstrap.com/docs/5.3/assets/img/webpack.svg" alt="Webpack">
+          Webpack
+        </a>
+      </div>
+      <div class="col">
+        <a href="#" class="bd-guide-card">
+          <img src="https://getbootstrap.com/docs/5.3/assets/img/parcel.png" alt="Parcel">
+          Parcel
+        </a>
+      </div>
+      <div class="col">
+        <a href="#" class="bd-guide-card">
+          <img src="https://getbootstrap.com/docs/5.3/assets/img/vite.svg" alt="Vite">
+          Vite
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── SASS ──────────────────────────────────────────────────────── -->
+<section class="bd-section bd-section-light">
+  <div class="container-xxl">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <h2 class="bd-section-title">Customize everything with Sass</h2>
+        <p class="bd-section-lead mt-2">
+          Bootstrap utilizes Sass for a modular and customizable architecture.
+          Import only the components you need, enable global options like gradients
+          and shadows, and write your own CSS with our variables, maps, functions, and mixins.
+        </p>
+        <a href="#" class="btn btn-outline-secondary btn-sm mt-2">Learn more about customizing</a>
+      </div>
+      <div class="col-lg-8">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h5 class="fw-bold mb-2">Include all of Bootstrap's Sass</h5>
+            <p class="text-muted small">Import one stylesheet and you're off to the races with every feature of our CSS.</p>
+            <div class="bd-code-snippet">
+<pre class="mb-0" style="font-size:.8rem;"><code>// Variable overrides first
+$primary: #900;
+$enable-shadows: true;
+$prefix: "mo-";
+
+// Then import Bootstrap
+@import "../node_modules/bootstrap/scss/bootstrap";</code></pre>
+            </div>
+            <p class="small mt-2">Learn more about our <a href="#">global Sass options</a>.</p>
+          </div>
+          <div class="col-md-6">
+            <h5 class="fw-bold mb-2">Include what you need</h5>
+            <p class="text-muted small">The easiest way to customize Bootstrap—include only the CSS you need.</p>
+            <div class="bd-code-snippet">
+<pre class="mb-0" style="font-size:.77rem;"><code>// Functions first
+@import "../node_modules/bootstrap/scss/functions";
+
+// Variable overrides second
+$primary: #900;
+$enable-shadows: true;
+$prefix: "mo-";
+
+// Required Bootstrap imports
+@import "../node_modules/bootstrap/scss/variables";
+@import "../node_modules/bootstrap/scss/variables-dark";
+@import "../node_modules/bootstrap/scss/maps";
+@import "../node_modules/bootstrap/scss/mixins";
+@import "../node_modules/bootstrap/scss/root";
+
+// Optional components
+@import "../node_modules/bootstrap/scss/utilities";
+@import "../node_modules/bootstrap/scss/reboot";
+@import "../node_modules/bootstrap/scss/containers";
+@import "../node_modules/bootstrap/scss/grid";
+@import "../node_modules/bootstrap/scss/helpers";
+@import "../node_modules/bootstrap/scss/utilities/api";</code></pre>
+            </div>
+            <p class="small mt-2">Learn more about <a href="#">using Bootstrap with Sass</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── CSS VARIABLES ─────────────────────────────────────────────── -->
+<section class="bd-section bd-section-dark">
+  <div class="container-xxl">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <h2 class="bd-section-title">Build and extend in real-time with CSS variables</h2>
+        <p class="bd-section-lead mt-2">
+          Bootstrap 5 is evolving with each release to better utilize CSS variables for global
+          theme styles, individual components, and even utilities. We provide dozens of variables
+          for colors, font styles, and more at a <code>:root</code> level for use anywhere.
+        </p>
+        <a href="#" class="btn btn-outline-light btn-sm mt-2">Learn more about CSS variables</a>
+      </div>
+      <div class="col-lg-8">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h5 class="fw-bold mb-2 text-white">Using CSS variables</h5>
+            <p class="text-muted small">Use any of our <a href="#">global <code>:root</code> variables</a> to write new styles. CSS variables use the <code>var(--bs-variableName)</code> syntax.</p>
+            <div class="bd-code-snippet">
+<pre class="mb-0" style="font-size:.8rem;"><code>.component {
+  color: var(--bs-gray-800);
+  background-color: var(--bs-gray-100);
+  border: 1px solid var(--bs-gray-200);
+  border-radius: .25rem;
+}
+
+.component-header {
+  color: var(--bs-purple);
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h5 class="fw-bold mb-2 text-white">Customizing via CSS variables</h5>
+            <p class="text-muted small">Override global, component, or utility class variables to customize Bootstrap. No need to redeclare each rule, just a new variable value.</p>
+            <div class="bd-code-snippet">
+<pre class="mb-0" style="font-size:.8rem;"><code>body {
+  --bs-body-font-family: var(--bs-font-monospace);
+  --bs-body-line-height: 1.4;
+  --bs-body-bg: var(--bs-gray-100);
+}
+
+.table {
+  --bs-table-color: var(--bs-gray-600);
+  --bs-table-bg: var(--bs-gray-100);
+  --bs-table-border-color: transparent;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── UTILITY API ───────────────────────────────────────────────── -->
+<section class="bd-section">
+  <div class="container-xxl">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <h2 class="bd-section-title">Components, meet the Utility API</h2>
+        <p class="bd-section-lead mt-2">
+          New in Bootstrap 5, our utilities are now generated by our
+          <a href="#">Utility API</a>. We built it as a feature-packed Sass map that can be
+          quickly and easily customized. It's never been easier to add, remove, or modify
+          any utility classes. Make utilities responsive, add pseudo-class variants,
+          and give them custom names.
+        </p>
+      </div>
+      <div class="col-lg-8">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h5 class="fw-bold mb-2">Quickly customize components</h5>
+            <p class="text-muted small mb-3">Apply any of our included utility classes to our components to customize their appearance. There are hundreds of classes available—from <a href="#">positioning</a> and <a href="#">sizing</a> to <a href="#">colors</a> and <a href="#">effects</a>.</p>
+            <div class="mb-3 p-3 bg-light rounded border">
+              <ul class="nav nav-pills nav-fill gap-2 p-1 small bg-primary rounded-5 shadow-sm"
+                  style="--bs-nav-link-color:var(--bs-white);--bs-nav-pills-link-active-color:var(--bs-primary);--bs-nav-pills-link-active-bg:var(--bs-white);">
+                <li class="nav-item">
+                  <button class="nav-link active rounded-5" type="button">Home</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link rounded-5" type="button">Profile</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link rounded-5" type="button">Contact</button>
+                </li>
+              </ul>
+            </div>
+            <a href="#" class="btn btn-outline-secondary btn-sm">Explore customized components</a>
+          </div>
+          <div class="col-md-6">
+            <h5 class="fw-bold mb-2">Create and extend utilities</h5>
+            <p class="text-muted small">Use Bootstrap's utility API to modify any of our included utilities or create your own custom utilities for any project.</p>
+            <div class="bd-code-snippet">
+<pre class="mb-0" style="font-size:.78rem;"><code>@import "bootstrap/scss/bootstrap";
+
+$utilities: map-merge(
+  $utilities,
+  (
+    "cursor": (
+      property: cursor,
+      class: cursor,
+      responsive: true,
+      values: auto pointer grab,
+    )
+  )
+);</code></pre>
+            </div>
+            <a href="#" class="btn btn-outline-secondary btn-sm mt-3">Explore the utility API</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── JAVASCRIPT ────────────────────────────────────────────────── -->
+<section class="bd-section bd-section-dark">
+  <div class="container-xxl">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <h2 class="bd-section-title">Powerful JavaScript plugins without jQuery</h2>
+        <p class="bd-section-lead mt-2">
+          Add toggleable hidden elements, modals and offcanvas menus, popovers and tooltips,
+          and so much more—all without jQuery. Bootstrap's JavaScript is HTML-first, meaning
+          most plugins are added with <code>data</code> attributes in your HTML.
+          Need more control? Include individual plugins programmatically.
+        </p>
+        <a href="#" class="btn btn-outline-light btn-sm mt-2">Learn more about Bootstrap JavaScript</a>
+      </div>
+      <div class="col-lg-8">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h5 class="fw-bold mb-2 text-white">Data attribute API</h5>
+            <p class="text-muted small mb-3">
+              Why write more JavaScript when you can write HTML? Nearly all of Bootstrap's
+              JavaScript plugins feature a first-class data API, allowing you to use JavaScript
+              just by adding <code>data</code> attributes.
+            </p>
+            <div class="mb-3 p-3 rounded" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)">
+              <div class="dropdown">
+                <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                  Dropdown
+                </button>
+                <ul class="dropdown-menu">
+                  <li><button class="dropdown-item" type="button">Dropdown item</button></li>
+                  <li><button class="dropdown-item" type="button">Dropdown item</button></li>
+                  <li><button class="dropdown-item" type="button">Dropdown item</button></li>
+                </ul>
+              </div>
+            </div>
+            <div class="bd-code-snippet" style="font-size:.78rem;">
+<pre class="mb-0"><code>&lt;div class="dropdown"&gt;
+  &lt;button class="btn btn-primary dropdown-toggle"
+    type="button" data-bs-toggle="dropdown"&gt;
+    Dropdown
+  &lt;/button&gt;
+  &lt;ul class="dropdown-menu"&gt;
+    &lt;li&gt;&lt;button class="dropdown-item"
+      type="button"&gt;Dropdown item&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+            <p class="small mt-2">Learn more about <a href="#">our JavaScript as modules</a> and <a href="#">using the programmatic API</a>.</p>
+          </div>
+          <div class="col-md-6">
+            <h5 class="fw-bold mb-2 text-white">Comprehensive set of plugins</h5>
+            <p class="text-muted small mb-3">Bootstrap features a dozen plugins that you can drop into any project. Drop them in all at once, or choose just the ones you need.</p>
+            <div class="row g-2">
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Alert</h5><p>Show and hide alert messages to your users.</p></a></div>
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Button</h5><p>Programmatically control the active state for buttons.</p></a></div>
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Carousel</h5><p>Add slideshows to any page, including support for crossfade.</p></a></div>
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Collapse</h5><p>Expand and collapse areas of content, or create accordions.</p></a></div>
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Dropdown</h5><p>Create menus of links, actions, forms, and more.</p></a></div>
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Modal</h5><p>Add flexible and responsive dialogs to your project.</p></a></div>
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Offcanvas</h5><p>Build and toggle hidden sidebars into any page.</p></a></div>
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Popover</h5><p>Create custom overlays. Built on Popper.</p></a></div>
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Scrollspy</h5><p>Automatically update active nav links based on page scroll.</p></a></div>
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Tab</h5><p>Allow Bootstrap nav components to toggle contents.</p></a></div>
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Toast</h5><p>Show and hide notifications to your visitors.</p></a></div>
+              <div class="col-6"><a href="#" class="bd-plugin-card"><h5>Tooltip</h5><p>Replace browser tooltips with custom ones. Built on Popper.</p></a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── BOOTSTRAP ICONS ───────────────────────────────────────────── -->
+<section class="bd-section bd-icons-section">
+  <div class="container-xxl">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <h2 class="bd-section-title text-white mb-3">Personalize it with Bootstrap Icons</h2>
+        <p class="bd-section-lead mb-4">
+          <a href="#" class="text-white fw-semibold">Bootstrap Icons</a> is an open source SVG
+          icon library featuring over 1,800 glyphs, with more added every release. They're designed
+          to work in any project, whether you use Bootstrap itself or not. Use them as SVGs or
+          icon fonts—both options give you vector scaling and easy customization via CSS.
+        </p>
+        <a href="#" class="btn btn-light btn-lg fw-semibold px-4">
+          <i class="bi bi-bootstrap me-2"></i>Get Bootstrap Icons
+        </a>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img src="https://getbootstrap.com/docs/5.3/assets/img/bootstrap-icons.png"
+             alt="Bootstrap Icons" class="icons-preview-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ────────────────────────────────────────────────────── -->
+<footer class="bd-footer">
+  <div class="container-xxl">
+    <div class="row g-4 mb-4">
+
+      <div class="col-lg-3 mb-3 mb-lg-0">
+        <a href="#" class="d-inline-flex align-items-center gap-2 fw-bold text-dark text-decoration-none mb-2">
+          <i class="bi bi-bootstrap-fill" style="color:#563d7c;font-size:1.2rem;"></i>
+          Bootstrap
+        </a>
+        <p class="mb-1">Designed and built with all the love in the world by the <a href="#">Bootstrap team</a> with the help of <a href="#">our contributors</a>.</p>
+        <p class="mb-1">Code licensed <a href="#">MIT</a>, docs <a href="#">CC BY 3.0</a>.</p>
+        <p class="mb-0">Currently v5.3.8.</p>
+      </div>
+
+      <div class="col-6 col-sm-3 col-lg-2 offset-lg-1">
+        <h6>Links</h6>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">Examples</a></li>
+          <li><a href="#">Icons</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Swag Store</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-sm-3 col-lg-2">
+        <h6>Guides</h6>
+        <ul>
+          <li><a href="#">Getting started</a></li>
+          <li><a href="#">Starter template</a></li>
+          <li><a href="#">Webpack</a></li>
+          <li><a href="#">Parcel</a></li>
+          <li><a href="#">Vite</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-sm-3 col-lg-2">
+        <h6>Projects</h6>
+        <ul>
+          <li><a href="#">Bootstrap 5</a></li>
+          <li><a href="#">Bootstrap 4</a></li>
+          <li><a href="#">Icons</a></li>
+          <li><a href="#">RFS</a></li>
+          <li><a href="#">Examples repo</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-sm-3 col-lg-2">
+        <h6>Community</h6>
+        <ul>
+          <li><a href="#">Issues</a></li>
+          <li><a href="#">Discussions</a></li>
+          <li><a href="#">Corporate sponsors</a></li>
+          <li><a href="#">Open Collective</a></li>
+          <li><a href="#">Stack Overflow</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
